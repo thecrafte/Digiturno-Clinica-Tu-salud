@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El proyecto · Digiturno</title>
+<meta name="description" content="Información del proyecto Digiturno: qué es, para qué sirve, cómo funciona y con qué tecnologías se desarrolló.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-view="proyecto">
+
+<header class="sticky-top bg-white border-bottom">
+  <nav class="navbar navbar-expand-lg py-1" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.svg" alt="Logo de la Clínica Tu Salud" width="36" height="36">
+        <span class="lh-1"><strong class="d-block fs-6">Digiturno</strong><small class="text-secondary">Clínica Tu Salud</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav nav-pills gap-1 me-auto">
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="index.html"><span data-ic="home"></span><span>Inicio</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="totem.html"><span data-ic="ticket"></span><span>Tótem</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="recepcion.html"><span data-ic="headset"></span><span>Recepción</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="tv.html"><span data-ic="monitor"></span><span>Pantalla TV</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2 active" aria-current="page" href="proyecto.html"><span data-ic="info"></span><span>El proyecto</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="video.html"><span data-ic="play"></span><span>Video</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section id="v-proyecto">
+    <div class="portada">
+      <h1>El proyecto</h1>
+      <p>Digiturno es un sistema de gestión de turnos para la Clínica Tu Salud. Ordena la atención de los pacientes desde que llegan hasta que son atendidos en la ventanilla.</p>
+    </div>
+
+    <div class="card mt-3"><div class="card-body p-4">
+      <h2 class="h5">El problema</h2>
+      <p class="text-secondary">En las salas de espera los pacientes no saben cuándo les toca ni a qué ventanilla ir, y el personal no tiene una forma ordenada de llamar a cada persona ni de dar prioridad a quienes la necesitan.</p>
+
+      <h2 class="h5 mt-4">La solución</h2>
+      <p class="text-secondary">Cada paciente recibe un turno numerado por área. La recepción llama los turnos en orden, atendiendo primero a los preferenciales, y la pantalla de la sala muestra y anuncia por voz cada llamado.</p>
+
+      <h2 class="h5 mt-4">Módulos</h2>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Módulo</th><th>Quién lo usa</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><a href="totem.html">Tótem</a></td><td>Paciente</td><td>Elige el área y el tipo de atención, y entrega el ticket con el número de turno.</td></tr>
+            <tr><td><a href="recepcion.html">Recepción</a></td><td>Funcionario</td><td>Muestra la cola de su área y permite llamar, volver a llamar, atender, finalizar, transferir o marcar como no presentado.</td></tr>
+            <tr><td><a href="tv.html">Pantalla TV</a></td><td>Sala de espera</td><td>Muestra el turno llamado y la ventanilla, con campana y anuncio por voz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="h5 mt-4">Áreas de atención</h2>
+      <ul class="text-secondary ps-3">
+        <li>Urgencias</li>
+        <li>Radiología</li>
+        <li>Consulta externa</li>
+        <li>Especialistas</li>
+        <li>Laboratorio</li>
+        <li>Rehabilitación</li>
+      </ul>
+
+      <h2 class="h5 mt-4">Tecnologías</h2>
+      <ul class="text-secondary ps-3">
+        <li><strong>HTML5:</strong> una página por cada módulo.</li>
+        <li><strong>CSS y Bootstrap 5:</strong> diseño adaptable a computador, tableta y celular.</li>
+        <li><strong>JavaScript:</strong> lógica de los turnos, sin servidor ni base de datos.</li>
+        <li><strong>localStorage:</strong> guarda los turnos del día en el navegador y los comparte entre pestañas.</li>
+        <li><strong>Web Audio y síntesis de voz:</strong> campana y anuncio del turno en la pantalla.</li>
+      </ul>
+
+      <h2 class="h5 mt-4">Cómo funciona</h2>
+      <ol class="text-secondary mb-0 ps-3">
+        <li>El paciente saca su turno en el tótem y queda en la cola de su área.</li>
+        <li>El funcionario entra a recepción, elige su área y su ventanilla, y llama al siguiente turno.</li>
+        <li>La pantalla de la sala muestra el turno, hace sonar la campana y lo anuncia por voz.</li>
+        <li>El funcionario atiende al paciente y finaliza el turno; las cifras del inicio se actualizan.</li>
+      </ol>
+    </div></div>
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-primary" href="video.html"><span data-ic="play"></span> Ver el video</a>
+      <a class="btn btn-outline-primary" href="totem.html"><span data-ic="ticket"></span> Sacar un turno</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/comun.js"></script>
+</body>
+</html>

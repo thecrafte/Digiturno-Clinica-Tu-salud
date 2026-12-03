@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · Digiturno</title>
+<meta name="description" content="Video de demostración del sistema de turnos Digiturno de la Clínica Tu Salud.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-view="video">
+
+<header class="sticky-top bg-white border-bottom">
+  <nav class="navbar navbar-expand-lg py-1" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.svg" alt="Logo de la Clínica Tu Salud" width="36" height="36">
+        <span class="lh-1"><strong class="d-block fs-6">Digiturno</strong><small class="text-secondary">Clínica Tu Salud</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav nav-pills gap-1 me-auto">
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="index.html"><span data-ic="home"></span><span>Inicio</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="totem.html"><span data-ic="ticket"></span><span>Tótem</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="recepcion.html"><span data-ic="headset"></span><span>Recepción</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="tv.html"><span data-ic="monitor"></span><span>Pantalla TV</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="proyecto.html"><span data-ic="info"></span><span>El proyecto</span></a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2 active" aria-current="page" href="video.html"><span data-ic="play"></span><span>Video</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section id="v-video">
+    <h1 class="h3">Video de demostración</h1>
+    <p class="text-secondary">Recorrido por el sistema: cómo se saca un turno, cómo se llama desde recepción y cómo aparece en la pantalla de la sala.</p>
+
+    <div class="card"><div class="card-body">
+      <div class="ratio ratio-16x9 rounded overflow-hidden bg-black">
+        <video id="demo" src="https://laiberocol-my.sharepoint.com/:v:/g/personal/jrodr430_estudiante_ibero_edu_co/IQAVYjobq9xnSLlcudD3r7rMARBETSXBsSMxA8K1a9AY94o?e=4BIDfU&amp;download=1" controls autoplay playsinline></video>
+      </div>
+      <div class="alert alert-warning mt-3 mb-0 d-none" id="sin-video">El video no se pudo cargar en esta página. <a class="alert-link" href="https://laiberocol-my.sharepoint.com/:v:/g/personal/jrodr430_estudiante_ibero_edu_co/IQAVYjobq9xnSLlcudD3r7rMARBETSXBsSMxA8K1a9AY94o?e=4BIDfU" target="_blank" rel="noopener">Ábralo en OneDrive</a>.</div>
+    </div></div>
+
+    <div class="card mt-3"><div class="card-body">
+      <h2 class="h6"><span data-ic="info"></span> Contenido del video</h2>
+      <ol class="text-secondary mb-0 ps-3">
+        <li>Presentación del proyecto y organización de los archivos.</li>
+        <li>Tótem: el paciente saca su turno.</li>
+        <li>Recepción: el funcionario llama y atiende el turno.</li>
+        <li>Pantalla TV: el turno se muestra y se anuncia por voz.</li>
+        <li>Diseño adaptable y cierre.</li>
+      </ol>
+    </div></div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/video.js"></script>
+</body>
+</html>
