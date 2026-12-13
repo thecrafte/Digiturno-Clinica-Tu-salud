@@ -88,6 +88,64 @@
         <li>La pantalla de la sala muestra el turno, hace sonar la campana y lo anuncia por voz.</li>
         <li>El funcionario atiende al paciente y finaliza el turno; las cifras del inicio se actualizan.</li>
       </ol>
+
+      <h2 class="h5 mt-4">Funciones destacadas</h2>
+
+      <h3 class="h6 mt-3">Ticket de 25 segundos en el Tótem</h3>
+      <ul class="text-secondary ps-3">
+        <li>Al sacar el turno, el ticket permanece 25 segundos en pantalla; una barra muestra el tiempo que queda antes de que se cierre solo.</li>
+        <li>El botón <strong>Pausar cierre</strong> detiene la cuenta para anotar el número con calma. El ticket se cierra después con el botón <strong>Listo</strong>.</li>
+        <li>El ticket indica cuántas personas hay antes y la <strong>espera estimada</strong>, calculada con 5 minutos por cada persona adelante en la cola.</li>
+        <li>Al imprimir el ticket, el cierre se pausa automáticamente.</li>
+      </ul>
+
+      <h3 class="h6 mt-3">Agrandar la letra y alto contraste</h3>
+      <ul class="text-secondary ps-3">
+        <li>La barra de <strong>Accesibilidad</strong> está debajo del menú en todas las páginas.</li>
+        <li><strong>A+</strong> aumenta el tamaño de todo el contenido en cuatro niveles (100, 110, 120 y 125 %) y <strong>A−</strong> lo reduce.</li>
+        <li><strong>Alto contraste</strong> cambia la página a texto negro sobre fondo blanco, con bordes marcados.</li>
+        <li>La elección se guarda en el navegador: se mantiene al cambiar de página y se aplica también en las demás pestañas abiertas.</li>
+      </ul>
+
+      <h3 class="h6 mt-3">Atajos de teclado en Recepción</h3>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Tecla</th><th>Acción</th><th>Cuándo funciona</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tecla">L</span></td><td>Llamar al siguiente turno</td><td>Cuando la ventanilla no tiene turno en curso y hay personas en espera.</td></tr>
+            <tr><td><span class="tecla">A</span></td><td>Iniciar la atención</td><td>Cuando el turno está llamado.</td></tr>
+            <tr><td><span class="tecla">R</span></td><td>Volver a llamar</td><td>Cuando el turno está llamado y el paciente no ha llegado.</td></tr>
+            <tr><td><span class="tecla">F</span></td><td>Finalizar la atención</td><td>Cuando el turno está en atención.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-secondary">Los atajos solo actúan con una ventanilla abierta y sin ventanas emergentes en pantalla. “No se presentó” no tiene atajo y siempre pide confirmación, para evitar marcarlo por error.</p>
+
+      <h3 class="h6 mt-3">Transferencia entre áreas</h3>
+      <ul class="text-secondary ps-3">
+        <li>Desde Recepción, <strong>Transferir</strong> permite pasar el turno a otra ventanilla de la misma área o a otra área médica.</li>
+        <li>Al pasar a otra área, el turno vuelve a la cola de espera, conserva su número y toma las letras que identifican al nuevo servicio: por ejemplo, <strong>CEX-003</strong> pasa a Laboratorio como <strong>LAB-003</strong>.</li>
+        <li>Si en el área de destino ya existe un turno con ese número, se le asigna el siguiente número libre (<strong>LAB-004</strong>), para que no haya dos turnos iguales al momento del llamado.</li>
+      </ul>
+
+      <h3 class="h6 mt-3">Reporte CSV de la jornada</h3>
+      <ul class="text-secondary ps-3">
+        <li>El botón <strong>Descargar reporte CSV</strong> está en la página de <a href="index.html">Inicio</a>.</li>
+        <li>Lee todos los turnos del día guardados en el navegador y genera el archivo <code>digiturno-AAAA-MM-DD.csv</code>, que se abre en Excel.</li>
+        <li>Cada fila es un turno con: número, área, tipo, estado, ventanilla, hora de llegada, hora del primer llamado, minutos de espera, inicio y fin de la atención, minutos de atención y veces que fue llamado.</li>
+        <li>Si todavía no hay turnos en el día, el botón avisa y no descarga nada.</li>
+      </ul>
+
+      <h2 class="h5 mt-4">Accesibilidad (WCAG 2.1)</h2>
+      <ul class="text-secondary ps-3">
+        <li><strong>Barra de accesibilidad:</strong> en todas las páginas se puede aumentar o reducir la letra hasta el 125 % y activar el modo de alto contraste; la elección se conserva al cambiar de página o de pestaña.</li>
+        <li><strong>Contraste de color:</strong> los textos secundarios usan un gris más oscuro para superar la relación de contraste 4,5:1.</li>
+        <li><strong>Lectores de pantalla:</strong> las zonas donde cambian los turnos se anuncian solas con <code>aria-live</code>, sin recargar la página.</li>
+        <li><strong>Tiempo suficiente:</strong> el ticket permanece 25 segundos, se puede pausar el cierre y muestra la espera estimada.</li>
+        <li><strong>Prevención de errores:</strong> marcar un turno como “No se presentó” pide confirmación.</li>
+        <li><strong>Teclado:</strong> la recepción se puede manejar con atajos (L, A, R y F).</li>
+        <li><strong>Aviso visual:</strong> la pantalla de sala resalta cada llamado con un destello y muestra siempre si la voz está activa, para personas con baja audición.</li>
+      </ul>
     </div></div>
 
     <div class="d-flex flex-wrap gap-2 mt-3">

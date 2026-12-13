@@ -16,10 +16,10 @@ function vTotem(){
   </div>`;
 }
 
-VISTAS.push(() => { document.getElementById('totem').innerHTML = vTotem(); });
+VISTAS.push(() => pintar('totem', vTotem()));
 
 function mostrarTicket(t){
-  const a = area(t.areaId), antes = cola(a.id).findIndex(x => x.id === t.id);
+  const a = area(t.areaId), antes = Math.max(0, cola(a.id).findIndex(x => x.id === t.id));
   modal(`
     <div class="ticket" style="--c:${a.color}">
       <img src="img/logo.svg" alt="">
@@ -27,14 +27,16 @@ function mostrarTicket(t){
       <div class="grande num">${t.numero}</div>
       <div><b>${a.nombre}</b>${t.tipo === 'preferencial' ? ' · <span class="badge rounded-pill pref">Preferencial</span>' : ''}</div>
       <div class="fecha">${new Date(t.creado).toLocaleDateString('es-CO', {day:'numeric', month:'long', year:'numeric'})} · ${hora(t.creado)}</div>
-      <div class="antes">${antes <= 0 ? 'Usted es el siguiente' : personas(antes) + ' antes de usted'}</div>
+      <div class="antes">${antes === 0 ? 'Usted es el siguiente' : personas(antes) + ' antes de usted'}</div>
+      <div class="espera">${ic('clock')} Espera estimada: ${antes === 0 ? 'menos de ' + MIN_POR_TURNO : 'unos ' + esperaEstimada(antes)} minutos</div>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-outline-secondary flex-fill" data-act="imprimir" data-id="${t.id}">${ic('printer')} Imprimir</button>
       <button class="btn btn-primary flex-fill" data-act="cerrarModal">${ic('check')} Listo</button>
     </div>
+    <button class="btn btn-outline-secondary w-100 mt-2" data-act="pausarCierre">${ic('clock')} Pausar cierre</button>
     <div class="barra"><i></i></div>`);
-  modalT = setTimeout(cerrarModal, 12000);
+  modalT = setTimeout(cerrarModal, 25000);
 }
 
 Object.assign(ACT, {
@@ -53,13 +55,20 @@ Object.assign(ACT, {
       </div>
       <button class="btn btn-outline-secondary w-100" data-act="cerrarModal">Cancelar</button>`);
   },
+  pausarCierre(d, b){
+    clearTimeout(modalT);
+    document.querySelector('#modal .barra').classList.add('pausa');
+    b.disabled = true;
+    b.textContent = 'Cierre pausado. Toque “Listo” cuando termine';
+  },
   totemTipo(d){ const t = crearTurno(d.id, d.tipo); guardar(); mostrarTicket(t); },
   imprimir(d){
     const t = turno(d.id); if (!t) return; const a = area(t.areaId);
     document.getElementById('ticket-print').innerHTML = `<img src="img/logo.svg" alt=""><p><b>Clínica Tu Salud</b></p><p>Su turno</p>
       <div class="grande">${t.numero}</div><p><b>${a.nombre}</b>${t.tipo === 'preferencial' ? ' · Preferencial' : ''}</p>
       <p>${new Date(t.creado).toLocaleString('es-CO')}</p><p>Esté atento a la pantalla</p>`;
-    clearTimeout(modalT);
+    const b = document.querySelector('#modal [data-act="pausarCierre"]');
+    if (b && !b.disabled) ACT.pausarCierre(null, b);
     window.print();
   }
 });

@@ -58,11 +58,17 @@ let state = cargar();
 window.addEventListener('storage', e => { if (e.key === KEY) { state = cargar(); render(); } });
 
 const ACTIVOS = ['llamado','atencion'];
+const numeroDe = (a, n) => `${a.prefijo}-${String(n).padStart(3,'0')}`;
+function numeroLibre(areaId, n){
+  const a = area(areaId);
+  while (state.turnos.some(t => t.numero === numeroDe(a, n))) n++;
+  return n;
+}
 function crearTurno(areaId, tipo, creado = Date.now()){
   const a = area(areaId);
-  const n = (state.contadores[areaId] || 0) + 1;
+  const n = numeroLibre(areaId, (state.contadores[areaId] || 0) + 1);
   state.contadores[areaId] = n;
-  const t = {id:++state.seq, numero:`${a.prefijo}-${String(n).padStart(3,'0')}`, areaId:a.id, tipo,
+  const t = {id:++state.seq, numero:numeroDe(a, n), areaId:a.id, tipo,
              estado:'espera', ventanilla:null, llamados:0, creado};
   state.turnos.push(t);
   return t;
@@ -91,7 +97,7 @@ function marcarLlamado(t, num){
 document.body.insertAdjacentHTML('beforeend', `
 <div class="modal" id="modal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content"><div class="modal-body p-4" id="modal-body"></div></div>
+    <div class="modal-content"><div class="modal-body p-4" id="modal-body" role="status" aria-live="polite" aria-atomic="false"></div></div>
   </div>
 </div>
 <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
@@ -102,6 +108,8 @@ document.body.insertAdjacentHTML('beforeend', `
 const hace = ts => { const m = Math.floor((Date.now() - ts) / 60000); if (m < 1) return 'ahora'; if (m < 60) return `${m} min`; return `${Math.floor(m/60)} h ${m%60} min`; };
 const hora = ts => new Date(ts).toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
 const personas = n => n === 1 ? '1 persona' : n + ' personas';
+const MIN_POR_TURNO = 5;
+const esperaEstimada = antes => antes * MIN_POR_TURNO;
 
 const toastEl = document.getElementById('toast');
 const bsToast = new bootstrap.Toast(toastEl, {delay:2600});
@@ -115,12 +123,65 @@ function cerrarModal(){ clearTimeout(modalT); bsModal.hide(); }
 modalEl.addEventListener('hidden.bs.modal', () => clearTimeout(modalT));
 
 const VISTAS = [];
-function render(){ VISTAS.forEach(pintar => pintar()); }
+function render(){ VISTAS.forEach(vista => vista()); }
+const pintado = {};
+function pintar(id, html){
+  if (pintado[id] === html) return;
+  pintado[id] = html;
+  document.getElementById(id).innerHTML = html;
+}
+['totem', 'recepcion', 'tv'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el){ el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.setAttribute('aria-atomic', 'false'); }
+});
 
 const ACT = { cerrarModal };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (b && ACT[b.dataset.act]) { e.preventDefault(); ACT[b.dataset.act](b.dataset, b); }
 });
+
+const ACC = 'dt-acc', ESCALAS = [100, 110, 120, 125];
+function leerAcc(){
+  let a = null;
+  try { a = JSON.parse(localStorage.getItem(ACC)); } catch(e){}
+  a = Object.assign({fuente:100, contraste:false}, a);
+  if (!ESCALAS.includes(a.fuente)) a.fuente = 100;
+  return a;
+}
+let acc = leerAcc();
+document.querySelector('header').insertAdjacentHTML('beforeend', `
+<div class="acc" role="group" aria-label="Opciones de accesibilidad">
+  <span>Accesibilidad</span>
+  <button type="button" id="acc-menos" data-act="fuenteMenos" aria-label="Reducir el tamaño de la letra">A−</button>
+  <span id="acc-fuente" aria-live="polite"></span>
+  <button type="button" id="acc-mas" data-act="fuenteMas" aria-label="Aumentar el tamaño de la letra">A+</button>
+  <button type="button" id="acc-contraste" data-act="contraste" aria-pressed="false">Alto contraste</button>
+</div>`);
+function aplicarAcc(){
+  const raiz = document.documentElement;
+  raiz.style.setProperty('--escala', acc.fuente / 100);
+  raiz.classList.toggle('contraste', acc.contraste);
+  document.getElementById('acc-fuente').textContent = acc.fuente + ' %';
+  document.getElementById('acc-menos').disabled = acc.fuente === ESCALAS[0];
+  document.getElementById('acc-mas').disabled = acc.fuente === ESCALAS[ESCALAS.length - 1];
+  document.getElementById('acc-contraste').setAttribute('aria-pressed', acc.contraste);
+}
+function guardarAcc(){
+  try { localStorage.setItem(ACC, JSON.stringify(acc)); } catch(e){}
+  aplicarAcc();
+}
+function cambiarFuente(paso){
+  const i = ESCALAS.indexOf(acc.fuente) + paso;
+  if (i < 0 || i >= ESCALAS.length) return;
+  acc.fuente = ESCALAS[i]; guardarAcc();
+}
+Object.assign(ACT, {
+  fuenteMenos(){ cambiarFuente(-1); },
+  fuenteMas(){ cambiarFuente(1); },
+  contraste(){ acc.contraste = !acc.contraste; guardarAcc(); }
+});
+window.addEventListener('storage', e => { if (e.key === ACC) { acc = leerAcc(); aplicarAcc(); } });
+aplicarAcc();
 
 document.addEventListener('DOMContentLoaded', () => { render(); setInterval(render, 20000); });

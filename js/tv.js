@@ -1,16 +1,22 @@
 function tvArea(){ return +(ses.get('dt-tv-area') || 0); }
 function turnosTV(){
   const f = tvArea();
-  return state.turnos.filter(t => t.llamadoEn && (!f || t.areaId === f)).sort((a,b) => b.llamadoEn - a.llamadoEn);
+  return state.turnos.filter(t => t.llamadoEn && t.ventanilla && (!f || t.areaId === f)).sort((a,b) => b.llamadoEn - a.llamadoEn);
 }
 const sonidoOn = () => ses.get('dt-sonido') !== '0';
 const necesitaGesto = () => sonidoOn() && navigator.userActivation && !navigator.userActivation.hasBeenActive;
+const DESTELLO = 8000;
+function vVoz(){
+  if (!sonidoOn()) return `<span class="tv-voz no">${ic('mute')} Voz desactivada</span>`;
+  if (necesitaGesto()) return `<span class="tv-voz clic">${ic('mute')} Voz pendiente de clic</span>`;
+  return `<span class="tv-voz si">${ic('volume')} Voz activa</span>`;
+}
 
 function vTV(){
   const ls = turnosTV(), f = tvArea(), titulo = f ? area(f).nombre : 'Sala de espera';
   const top = ls.find(t => ACTIVOS.includes(t.estado)) || ls[0];
   const main = top
-    ? `<div class="tv-turno ${Date.now() - top.llamadoEn < 4000 ? 'nuevo' : ''}" style="--c:${area(top.areaId).color}">
+    ? `<div class="tv-turno ${Date.now() - top.llamadoEn < DESTELLO ? 'nuevo' : ''}" style="--c:${area(top.areaId).color}">
         <div class="rotulo">Turno</div>
         <div class="grande num">${top.numero}</div>
         <div class="destino">${ic('arrow')} Ventanilla ${top.ventanilla}</div>
@@ -23,6 +29,7 @@ function vTV(){
     <div class="tv-cab">
       <div class="tv-marca"><img src="img/logo.svg" alt=""><div><strong>Clínica Tu Salud</strong><span>${titulo}</span></div></div>
       <div class="tv-botones">
+        ${vVoz()}
         <select data-change="tvArea" aria-label="Área de la pantalla">
           <option value="0">Todas las áreas</option>
           ${AREAS.map(a => `<option value="${a.id}" ${a.id === f ? 'selected' : ''}>${a.nombre}</option>`).join('')}
@@ -30,7 +37,7 @@ function vTV(){
         <button class="${sonidoOn() ? 'activo' : ''}" data-act="sonido" title="Sonido y voz" aria-label="Sonido y voz">${ic(sonidoOn() ? 'volume' : 'mute')}</button>
         <button class="ocultar" data-act="pantallaCompleta" title="Pantalla completa" aria-label="Pantalla completa">${ic('expand')}</button>
       </div>
-      <div class="tv-reloj"><b class="js-hora num"></b><span class="js-fecha"></span></div>
+      <div class="tv-reloj" aria-hidden="true"><b class="js-hora num"></b><span class="js-fecha"></span></div>
     </div>
     ${necesitaGesto() ? `<button class="activar" data-act="desbloquear">${ic('volume')} Toque aquí para activar el sonido y la voz</button>` : ''}
     <div class="tv-cuerpo">
@@ -39,7 +46,7 @@ function vTV(){
         <h3>Últimos llamados</h3>
         ${resto.length ? resto.map(t => `<div class="tv-fila" style="--c:${area(t.areaId).color}">
             <b>${t.numero}</b><span>${area(t.areaId).nombre}</span><em>Vent. ${t.ventanilla}</em></div>`).join('')
-          : '<span style="color:rgba(255,255,255,.5);font-size:14px">Aún no hay más llamados.</span>'}
+          : '<span class="tv-nota">Aún no hay más llamados.</span>'}
         <div class="tv-avisos">
           <h3>Recuerde</h3>
           <ul>
@@ -111,10 +118,15 @@ function revisarAnuncios(){
   });
 }
 
+let finDestello;
 VISTAS.push(() => {
-  document.getElementById('tv').innerHTML = vTV();
+  pintar('tv', vTV());
   reloj();
   revisarAnuncios();
+  clearTimeout(finDestello);
+  const t = turnosTV()[0];
+  const resta = t ? DESTELLO - (Date.now() - t.llamadoEn) : 0;
+  if (resta > 0) finDestello = setTimeout(render, resta + 50);
 });
 setInterval(reloj, 1000);
 
